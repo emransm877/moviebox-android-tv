@@ -24,7 +24,7 @@ import java.util.Map;
  * per-device token storage.
  */
 public final class MovieBoxMessaging extends FirebaseMessagingService {
-    static final String TOPIC = "updates";
+    static final String TOPIC = "updates-tv";
     static final String CHANNEL = "moviebox-updates";
     static final String EXTRA_CHECK = "moviebox_check_update";
     private static final int NOTIFICATION_ID = 42001;
