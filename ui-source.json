@@ -1,17 +1,17 @@
 {
   "sourceProject": "emransm877/moviebox-tizen",
-  "sourceVersion": "0.9.3 source branch",
+  "sourceVersion": "0.9.5 local candidate",
   "files": [
     {
       "path": "index.html",
-      "sha256": "d4158878fabdb7b83e25a9bccd9be69d37ca76278bdcdd203cf7f8c6e817314d",
-      "androidSha256": "4c9ac00b2145434bf80298bb6534280ca8d52342d18012ad26342e4aa6f0da07",
+      "sha256": "314bd8f69bbe865ceb23c8179f40d5f09472dddb5b23ec86d6490418a05e4ac0",
+      "androidSha256": "d12f56c79856495d7e444b006200308b04e3060163ebed3d96b6dcd48887ca06",
       "modifiedForPlatform": true
     },
     {
       "path": "assets/icon.png",
-      "sha256": "376200c4cdda3183713677c8241a1930fea77f8ced1c2e23028a1b026328c679",
-      "androidSha256": "376200c4cdda3183713677c8241a1930fea77f8ced1c2e23028a1b026328c679",
+      "sha256": "bf76e078ffdb1dd331c880a6efcb8d7a03fff501900f5fc8fc9d0a48b2dee70c",
+      "androidSha256": "bf76e078ffdb1dd331c880a6efcb8d7a03fff501900f5fc8fc9d0a48b2dee70c",
       "modifiedForPlatform": false
     },
     {
@@ -142,8 +142,8 @@
     },
     {
       "path": "css/app.css",
-      "sha256": "0ee6de2283ad840f99b248fc9194eabdd4c769703f0aae823e0692be68fa4ed3",
-      "androidSha256": "0ee6de2283ad840f99b248fc9194eabdd4c769703f0aae823e0692be68fa4ed3",
+      "sha256": "b5290f27a25d8275f65831ee4c87e495af1a63c59cdae3f3cfbd72bc1c566812",
+      "androidSha256": "b5290f27a25d8275f65831ee4c87e495af1a63c59cdae3f3cfbd72bc1c566812",
       "modifiedForPlatform": false
     },
     {
@@ -154,20 +154,20 @@
     },
     {
       "path": "css/themes.css",
-      "sha256": "ad33d05e504dbc32d5dd4706cf3559958b07edb49e7e3e0ad32412c4a2152e22",
-      "androidSha256": "ad33d05e504dbc32d5dd4706cf3559958b07edb49e7e3e0ad32412c4a2152e22",
+      "sha256": "7bd76934831f58dd566d872d5617398943e54b501b8f83dac258ce0d69284a3c",
+      "androidSha256": "7bd76934831f58dd566d872d5617398943e54b501b8f83dac258ce0d69284a3c",
       "modifiedForPlatform": false
     },
     {
       "path": "js/api.js",
-      "sha256": "8edc4abf3165a642b95c72f9b7a18d7758809de1cbdff17277fa13cc4e54e0cb",
-      "androidSha256": "73ec1ff70727bb9570bcc2ffb54cfa41bfde7ccdeb46bc08614c1265bec0e3cf",
+      "sha256": "a8baaead07e143351f1c147ff0eab14bb422cb859313ebcf2a55c8cdf9343990",
+      "androidSha256": "0eb19c7a0e0eb8042632340180a74ed87fee6052da7ef9524cd12a951c48e96e",
       "modifiedForPlatform": true
     },
     {
       "path": "js/app.js",
-      "sha256": "c13e9b4c04e818b270ce55c70e9f1c5535851600e74804fc0425d01ddedba446",
-      "androidSha256": "d9c2e7904c52e817154fe75ca471ac5b98cef451ba561247000bb99e0b135d01",
+      "sha256": "7134d0df823d6cb24e941b9dc33064e6693ef20fb4823b727dcbbb6a915ccaea",
+      "androidSha256": "c87bc686bd84800f67afe88c4a1dc0b97eccf44ef0f4b6697e645a2b6c3a1c1c",
       "modifiedForPlatform": true
     },
     {
@@ -178,8 +178,8 @@
     },
     {
       "path": "js/carousel.js",
-      "sha256": "cc9fdff0749eecd4b225d5a7b9be1331a7e1165177e338d0136a268df9493755",
-      "androidSha256": "cc9fdff0749eecd4b225d5a7b9be1331a7e1165177e338d0136a268df9493755",
+      "sha256": "529470d3e45bbafd1cd8d1667c371d658a85467f8d7d281bf2508ca4ff1b3077",
+      "androidSha256": "529470d3e45bbafd1cd8d1667c371d658a85467f8d7d281bf2508ca4ff1b3077",
       "modifiedForPlatform": false
     },
     {
@@ -213,6 +213,12 @@
       "modifiedForPlatform": true
     },
     {
+      "path": "js/interface-logo.js",
+      "sha256": "044e3f248b2d192b56a66288633f40ffe82b8274a0d053cebe1a7fa8f4ddc1fb",
+      "androidSha256": "044e3f248b2d192b56a66288633f40ffe82b8274a0d053cebe1a7fa8f4ddc1fb",
+      "modifiedForPlatform": false
+    },
+    {
       "path": "js/media-agent-bootstrap.js",
       "sha256": "1d343cf720df255206b0fcf1cadf806208fc664201772388719598cbb3dc4b6d",
       "androidSha256": "82335c1960ad402dae098845bb42bc61a58a6f34cbafa1560cbd75b32e477e79",
@@ -220,20 +226,20 @@
     },
     {
       "path": "js/media-transport.js",
-      "sha256": "082e2083e1b9b178b56fe1964f90c68d8a6526bbcb1e8813970e080e82ee942c",
-      "androidSha256": "884f63fe700eb0c20d822c5cde0293d9bf43b2f0ceedccb3cf068668bade4bb9",
+      "sha256": "9ed7aaaa809865e6372e9c35e969d3bf22018c4d1953c1d9c97ed7d17b4a6e35",
+      "androidSha256": "83a7eb7176e4238ecf48e69ceaf287604a2a1f30ebfd65abbae6474183421ba5",
       "modifiedForPlatform": true
     },
     {
       "path": "js/navigation.js",
-      "sha256": "c774851e6170ea6a7268d95aecf7c1690335308cebb56d1a3c725e5735a44d41",
-      "androidSha256": "c774851e6170ea6a7268d95aecf7c1690335308cebb56d1a3c725e5735a44d41",
+      "sha256": "1709b16e96913fe4a3f3c7f09e9a48e6309921ad179b8b0c7e178db310302a31",
+      "androidSha256": "1709b16e96913fe4a3f3c7f09e9a48e6309921ad179b8b0c7e178db310302a31",
       "modifiedForPlatform": false
     },
     {
       "path": "js/player.js",
-      "sha256": "dc5dfa84c64f27ce07aa3f8335b3632eec30320c31fe4939e530dd8e9fa00a21",
-      "androidSha256": "a4025a93ebd05634f6eb847a737efdef983583aee38dc013a5da14ccef8135e7",
+      "sha256": "b3355850ad6d0a6bdf5566812c7928708e460f858bdccf6a6762c8a194e79541",
+      "androidSha256": "0167b8d8002a3ffa65a9f5ef229eeda211ce20c76c142f003196dfee8cc628e0",
       "modifiedForPlatform": true
     },
     {
@@ -244,14 +250,14 @@
     },
     {
       "path": "js/releases.js",
-      "sha256": "164fff4335ab0aaae1b6a3a3bbb54de5ce0c9488be77a34a1a05045ce2e9fa73",
-      "androidSha256": "163dee4a64ce572651f51ace948bf090c1c673d329e16a690b68577bac8e1f3c",
+      "sha256": "bf7a7d474e425999f443e2936006e12980e784362eb90eb2d259c58ed1e8a1b2",
+      "androidSha256": "24ea11d739431a315e0cabfcb84ac1fa4300226d467679b7fe756dc808261f63",
       "modifiedForPlatform": true
     },
     {
       "path": "js/series-policy.js",
-      "sha256": "131c0995da780d9bf5aa5821ae3ed1da8456dd3f3cf92241f2593974d316379e",
-      "androidSha256": "131c0995da780d9bf5aa5821ae3ed1da8456dd3f3cf92241f2593974d316379e",
+      "sha256": "12af59a278607ece17f60aec7aa03b233d327a0db76dcc6ecb31099b0d3e40d8",
+      "androidSha256": "12af59a278607ece17f60aec7aa03b233d327a0db76dcc6ecb31099b0d3e40d8",
       "modifiedForPlatform": false
     },
     {
@@ -270,6 +276,486 @@
       "path": "js/themes.js",
       "sha256": "237484a02a659ab42db03f0f39d61480253805edf009daccde076cd5fdeeee43",
       "androidSha256": "237484a02a659ab42db03f0f39d61480253805edf009daccde076cd5fdeeee43",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-aurora.svg",
+      "sha256": "630bde8ee7442429aee85a38381db77fe643f54f777a7ac45fb2ed78bffd4850",
+      "androidSha256": "630bde8ee7442429aee85a38381db77fe643f54f777a7ac45fb2ed78bffd4850",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-diamond-deck.svg",
+      "sha256": "9780597aeeae31b08ab1c0d1ea6928e9044c52c6f5b6814fba18836ee2a46480",
+      "androidSha256": "9780597aeeae31b08ab1c0d1ea6928e9044c52c6f5b6814fba18836ee2a46480",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-domino-lane.svg",
+      "sha256": "7ebf6875d6a9d1763a23ae09ef4b0f85e99c86cc46049e17dd22d2a41c35df20",
+      "androidSha256": "7ebf6875d6a9d1763a23ae09ef4b0f85e99c86cc46049e17dd22d2a41c35df20",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-eclipse.svg",
+      "sha256": "56793241d5f968adae93b49837f3058605bb1dbbd154b73c35c1a8cac91059b3",
+      "androidSha256": "56793241d5f968adae93b49837f3058605bb1dbbd154b73c35c1a8cac91059b3",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-filmstrip-bridge.svg",
+      "sha256": "c4f0fcc9faa081ef9c7be8ca47300b5701d249fb333d575c2d71233be5dcee73",
+      "androidSha256": "c4f0fcc9faa081ef9c7be8ca47300b5701d249fb333d575c2d71233be5dcee73",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-floating-islands.svg",
+      "sha256": "bb3ea5287ff4b96e5385e09db320f0e786589fc89b15f9d4571b6b9c0693e134",
+      "androidSha256": "bb3ea5287ff4b96e5385e09db320f0e786589fc89b15f9d4571b6b9c0693e134",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-gallery-portal.svg",
+      "sha256": "da71fc6e57124faa12052bfeba87fe67d0bc104edf5551267c28b845582f42fa",
+      "androidSha256": "da71fc6e57124faa12052bfeba87fe67d0bc104edf5551267c28b845582f42fa",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-grand-stage.svg",
+      "sha256": "51aa2fe867d622280747b723946dfc2bc22a38f8ba0831384e1467b448bc6693",
+      "androidSha256": "51aa2fe867d622280747b723946dfc2bc22a38f8ba0831384e1467b448bc6693",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-helix-steps.svg",
+      "sha256": "0e2d5ee82bd60c0b690787fb2aa3d68e0f9dea1e4a7b5f1753b50598b8d94fd7",
+      "androidSha256": "0e2d5ee82bd60c0b690787fb2aa3d68e0f9dea1e4a7b5f1753b50598b8d94fd7",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-kinetic-fan.svg",
+      "sha256": "4283747944c0ddffeede9bae00446ac6cd340fb018050eff33485ab941fc85c6",
+      "androidSha256": "4283747944c0ddffeede9bae00446ac6cd340fb018050eff33485ab941fc85c6",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-obsidian.svg",
+      "sha256": "b46d01f1ac954fd67e1717613ec84c48dc30bd836e8319fef9fe0a73dcac6f1d",
+      "androidSha256": "b46d01f1ac954fd67e1717613ec84c48dc30bd836e8319fef9fe0a73dcac6f1d",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-orbit-rings.svg",
+      "sha256": "466096289d99cc692290374aabcdeb63f481d3db5db2ee9f74d2b99d8da0131d",
+      "androidSha256": "466096289d99cc692290374aabcdeb63f481d3db5db2ee9f74d2b99d8da0131d",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-orbital.svg",
+      "sha256": "e65aa6a18b3cfe8cc91f2f69ab4387fa78840847242106223fe9e31cf7146cdd",
+      "androidSha256": "e65aa6a18b3cfe8cc91f2f69ab4387fa78840847242106223fe9e31cf7146cdd",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-perspective-bookshelf.svg",
+      "sha256": "811ad494e2a11a281b72498b8fd9cbc07dd111222c0dfca9c8a49da6d7c735e8",
+      "androidSha256": "811ad494e2a11a281b72498b8fd9cbc07dd111222c0dfca9c8a49da6d7c735e8",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-prism.svg",
+      "sha256": "f73e81d843620975fa1ac6cfd344e1aa94adf38bde0bf145915e1b6d46fa0444",
+      "androidSha256": "f73e81d843620975fa1ac6cfd344e1aa94adf38bde0bf145915e1b6d46fa0444",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-shutter-gate.svg",
+      "sha256": "d3ca336d5e14c928980c0a9d31191315456f851a8d5131731cfcc0c2e1cf06c2",
+      "androidSha256": "d3ca336d5e14c928980c0a9d31191315456f851a8d5131731cfcc0c2e1cf06c2",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-split-wings.svg",
+      "sha256": "091b3d4e2e87dbc3f0880312f5580024636aba25abcd50a5ea8429cb2ffff17e",
+      "androidSha256": "091b3d4e2e87dbc3f0880312f5580024636aba25abcd50a5ea8429cb2ffff17e",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-turntable.svg",
+      "sha256": "d7892c921ca49ecb549389894c7690d38a7819caaca6d7c62522465c76dd42b6",
+      "androidSha256": "d7892c921ca49ecb549389894c7690d38a7819caaca6d7c62522465c76dd42b6",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-twin-rails.svg",
+      "sha256": "a402900df1b758f5d2db9ef98474fcced91002eb44fc94447322a48ebbf623c0",
+      "androidSha256": "a402900df1b758f5d2db9ef98474fcced91002eb44fc94447322a48ebbf623c0",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/01-wave-crest.svg",
+      "sha256": "addadd33183bf52acb49147fe9686ddc0e8e00a729cffe0bcc74f11b002e65c8",
+      "androidSha256": "addadd33183bf52acb49147fe9686ddc0e8e00a729cffe0bcc74f11b002e65c8",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-aurora.svg",
+      "sha256": "4e51c7c8d5e83e19683b27a3f1b96ddd6eb763e73b4ae12915bb618deef0d9f5",
+      "androidSha256": "4e51c7c8d5e83e19683b27a3f1b96ddd6eb763e73b4ae12915bb618deef0d9f5",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-diamond-deck.svg",
+      "sha256": "ad5b69418ba6971ae52467d7bc1fbb7d99bb9bc0cf60f6ce92052908ed34828b",
+      "androidSha256": "ad5b69418ba6971ae52467d7bc1fbb7d99bb9bc0cf60f6ce92052908ed34828b",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-domino-lane.svg",
+      "sha256": "d2cc62bb20f937c1bb9b64830290146194b3f2cdaf9d1657b59c57be4a0947cb",
+      "androidSha256": "d2cc62bb20f937c1bb9b64830290146194b3f2cdaf9d1657b59c57be4a0947cb",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-eclipse.svg",
+      "sha256": "d68fbd375ab37dfe8374a9a3dd8442cfd32061d350af4d35e7c9f43bcccc4726",
+      "androidSha256": "d68fbd375ab37dfe8374a9a3dd8442cfd32061d350af4d35e7c9f43bcccc4726",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-filmstrip-bridge.svg",
+      "sha256": "2ded993858de72607a7519b63512e260f85b5efed003fd5dec84b6e92e4ce659",
+      "androidSha256": "2ded993858de72607a7519b63512e260f85b5efed003fd5dec84b6e92e4ce659",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-floating-islands.svg",
+      "sha256": "d13269ab326aa055943b79fd87aa69199d30449439434d191ab4b727eb38d6c7",
+      "androidSha256": "d13269ab326aa055943b79fd87aa69199d30449439434d191ab4b727eb38d6c7",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-gallery-portal.svg",
+      "sha256": "fd22062ac6ed93cf8b6301de8c49ae9e170cea633579f1ce2ea203e68696edd8",
+      "androidSha256": "fd22062ac6ed93cf8b6301de8c49ae9e170cea633579f1ce2ea203e68696edd8",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-grand-stage.svg",
+      "sha256": "6ffe839d04e404dcbf4910beee5980ce930e2d2c0ea1ac6b9ad808388a540884",
+      "androidSha256": "6ffe839d04e404dcbf4910beee5980ce930e2d2c0ea1ac6b9ad808388a540884",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-helix-steps.svg",
+      "sha256": "b1bbd568896b0189ad4ebc9ddb523ca4de40c757253caf3f938fb5bb89962a23",
+      "androidSha256": "b1bbd568896b0189ad4ebc9ddb523ca4de40c757253caf3f938fb5bb89962a23",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-kinetic-fan.svg",
+      "sha256": "c7ed71ba6738df6b2fe8b115f73f938a7133f4be4371cda8ab1c2da505bb4df2",
+      "androidSha256": "c7ed71ba6738df6b2fe8b115f73f938a7133f4be4371cda8ab1c2da505bb4df2",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-obsidian.svg",
+      "sha256": "521e344e8016bb54bc7e1a460394ea2a4f7b6ee05ca1a99a3165b46be7d28dfa",
+      "androidSha256": "521e344e8016bb54bc7e1a460394ea2a4f7b6ee05ca1a99a3165b46be7d28dfa",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-orbit-rings.svg",
+      "sha256": "905677d14bc0c4f46370031d1f5069e838ab4ae7ae1975622d45ab8070579aee",
+      "androidSha256": "905677d14bc0c4f46370031d1f5069e838ab4ae7ae1975622d45ab8070579aee",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-orbital.svg",
+      "sha256": "d3a4746c81f342cea864af81931112d60b132bf9e28a473dd602ff7d91cebdf1",
+      "androidSha256": "d3a4746c81f342cea864af81931112d60b132bf9e28a473dd602ff7d91cebdf1",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-perspective-bookshelf.svg",
+      "sha256": "688e3d7954b1fc84ab44e25d06cc2a1b561a692cfd08ea7da515b0f4dcce1512",
+      "androidSha256": "688e3d7954b1fc84ab44e25d06cc2a1b561a692cfd08ea7da515b0f4dcce1512",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-prism.svg",
+      "sha256": "e28b2bb5db69d570d33bf9360362e6b0e4bfbb6754f291e4c89f74b6b1781e13",
+      "androidSha256": "e28b2bb5db69d570d33bf9360362e6b0e4bfbb6754f291e4c89f74b6b1781e13",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-shutter-gate.svg",
+      "sha256": "a99193c012bbf823b0cae0a29e15840a4166b15965a919c5146a00a45e7049d0",
+      "androidSha256": "a99193c012bbf823b0cae0a29e15840a4166b15965a919c5146a00a45e7049d0",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-split-wings.svg",
+      "sha256": "7a89dd97e5da7f0b399e13842d8cfa5b1cd1debfcbc72c11859da2a35090639e",
+      "androidSha256": "7a89dd97e5da7f0b399e13842d8cfa5b1cd1debfcbc72c11859da2a35090639e",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-turntable.svg",
+      "sha256": "79cba53f5518582f330037a41d1a7f8df486fd4983fd222d33cd83b536340428",
+      "androidSha256": "79cba53f5518582f330037a41d1a7f8df486fd4983fd222d33cd83b536340428",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-twin-rails.svg",
+      "sha256": "13436316133589763a334cadf0c5449b8cd938618be0e0163d95a5e2ad53b7fa",
+      "androidSha256": "13436316133589763a334cadf0c5449b8cd938618be0e0163d95a5e2ad53b7fa",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/02-wave-crest.svg",
+      "sha256": "1ffde1c842149db62ce6fcd5569024342ecaf0c77cd08dd800cc9f667a09a2a1",
+      "androidSha256": "1ffde1c842149db62ce6fcd5569024342ecaf0c77cd08dd800cc9f667a09a2a1",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-aurora.svg",
+      "sha256": "425d2f866a53c09b99681bafc790d1365e81c363d355ea5ee830cf7c5933d1c5",
+      "androidSha256": "425d2f866a53c09b99681bafc790d1365e81c363d355ea5ee830cf7c5933d1c5",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-diamond-deck.svg",
+      "sha256": "9ba7b71c6aac37c04e12d343dc826f655670e5b264d9962e44af936e3536edfb",
+      "androidSha256": "9ba7b71c6aac37c04e12d343dc826f655670e5b264d9962e44af936e3536edfb",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-domino-lane.svg",
+      "sha256": "7735d545bd9f5cef1aa42410fc071565120ff424918926717673b38dfb4e0892",
+      "androidSha256": "7735d545bd9f5cef1aa42410fc071565120ff424918926717673b38dfb4e0892",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-eclipse.svg",
+      "sha256": "0d5721eeaca17bd8e64273497b4bdac07492ec7bf41f639b9b66b68bcd1de457",
+      "androidSha256": "0d5721eeaca17bd8e64273497b4bdac07492ec7bf41f639b9b66b68bcd1de457",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-filmstrip-bridge.svg",
+      "sha256": "87277ce84a37d96078a6ddeedfa4802f4bd8165a38bc7873ce115969368463d3",
+      "androidSha256": "87277ce84a37d96078a6ddeedfa4802f4bd8165a38bc7873ce115969368463d3",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-floating-islands.svg",
+      "sha256": "48deaaa61dda03c691889b856667693f356c9bb2f0b7bba282180934a7efcb24",
+      "androidSha256": "48deaaa61dda03c691889b856667693f356c9bb2f0b7bba282180934a7efcb24",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-gallery-portal.svg",
+      "sha256": "34415e375394b8d0f6259695b94705c6a2ec278dac4f9b0d4e9caec34b17228a",
+      "androidSha256": "34415e375394b8d0f6259695b94705c6a2ec278dac4f9b0d4e9caec34b17228a",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-grand-stage.svg",
+      "sha256": "8a21eddb8e55c2b062a2c1d05901735ae73fb85a882b6036156bfbcac42d3964",
+      "androidSha256": "8a21eddb8e55c2b062a2c1d05901735ae73fb85a882b6036156bfbcac42d3964",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-helix-steps.svg",
+      "sha256": "14aa65d41afb7615feefd13c1c3f3e216a73c8adf3a9bcd7ba16edac2fc705ad",
+      "androidSha256": "14aa65d41afb7615feefd13c1c3f3e216a73c8adf3a9bcd7ba16edac2fc705ad",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-kinetic-fan.svg",
+      "sha256": "066d567286a89710004933ab5bf4fa1477e3c3e01127aa7c6b44c3fe07fbd1d9",
+      "androidSha256": "066d567286a89710004933ab5bf4fa1477e3c3e01127aa7c6b44c3fe07fbd1d9",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-obsidian.svg",
+      "sha256": "8cb1ba19a9aba6852eb05633a4a716fc1dac47f30e4b22c27219fcfa90d87798",
+      "androidSha256": "8cb1ba19a9aba6852eb05633a4a716fc1dac47f30e4b22c27219fcfa90d87798",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-orbit-rings.svg",
+      "sha256": "d52bd753a24e30596cfab36d0dba314ef8bd27c26439c9b7159f6aad3eff83b3",
+      "androidSha256": "d52bd753a24e30596cfab36d0dba314ef8bd27c26439c9b7159f6aad3eff83b3",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-orbital.svg",
+      "sha256": "473af16b47ab79e86aef34333a7ed3f03b9cefd76d5ff1397893feaa928b5300",
+      "androidSha256": "473af16b47ab79e86aef34333a7ed3f03b9cefd76d5ff1397893feaa928b5300",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-perspective-bookshelf.svg",
+      "sha256": "d41fee725dedbeefe945fd580c1f86e03ee26fedea26c6432006c10c13e25e46",
+      "androidSha256": "d41fee725dedbeefe945fd580c1f86e03ee26fedea26c6432006c10c13e25e46",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-prism.svg",
+      "sha256": "3b46a4cb2ddff199e0a24c4d830db19062e8cc7a1cea6d4d47fa300e4172b23b",
+      "androidSha256": "3b46a4cb2ddff199e0a24c4d830db19062e8cc7a1cea6d4d47fa300e4172b23b",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-shutter-gate.svg",
+      "sha256": "07bd9aead9934da7cacc0aff8f9a114ada348c8ffe3ae731a6fb19be6b3880d0",
+      "androidSha256": "07bd9aead9934da7cacc0aff8f9a114ada348c8ffe3ae731a6fb19be6b3880d0",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-split-wings.svg",
+      "sha256": "b27718da42be5924ed433158f81e255f2b24bcd13ecaee5c484cccaccc9f9942",
+      "androidSha256": "b27718da42be5924ed433158f81e255f2b24bcd13ecaee5c484cccaccc9f9942",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-turntable.svg",
+      "sha256": "bba27b6735c07894ea2f96a769d34b9e315584c7482b3c5b60d659b81acc24cb",
+      "androidSha256": "bba27b6735c07894ea2f96a769d34b9e315584c7482b3c5b60d659b81acc24cb",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-twin-rails.svg",
+      "sha256": "5d8e30a73bdc7d6ed450c07c19dce97b98485fea25fe20bd39f4ff4724cde7c6",
+      "androidSha256": "5d8e30a73bdc7d6ed450c07c19dce97b98485fea25fe20bd39f4ff4724cde7c6",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/03-wave-crest.svg",
+      "sha256": "49f0594c5417fcb85a3cdb3eec3c68e38497a678508c6cfe146d82c863472017",
+      "androidSha256": "49f0594c5417fcb85a3cdb3eec3c68e38497a678508c6cfe146d82c863472017",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-aurora.svg",
+      "sha256": "1ff28ce1fd800edefa987408bb79c2f6aa0a128c9f339935fac3fe1c83b5910c",
+      "androidSha256": "1ff28ce1fd800edefa987408bb79c2f6aa0a128c9f339935fac3fe1c83b5910c",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-diamond-deck.svg",
+      "sha256": "3ef61c90ccb3a4794755627cbf5b7cd26805815489aeaa8d20295d92f8dbb190",
+      "androidSha256": "3ef61c90ccb3a4794755627cbf5b7cd26805815489aeaa8d20295d92f8dbb190",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-domino-lane.svg",
+      "sha256": "35ea4f7eaa7a551759dae27701c1c3370460fb9d8d6656b5f0944bfad337e055",
+      "androidSha256": "35ea4f7eaa7a551759dae27701c1c3370460fb9d8d6656b5f0944bfad337e055",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-eclipse.svg",
+      "sha256": "cc80cd72689fd4b6eb06de4bd1a95e0edfcf2919701ba754c2da37cc3a585d43",
+      "androidSha256": "cc80cd72689fd4b6eb06de4bd1a95e0edfcf2919701ba754c2da37cc3a585d43",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-filmstrip-bridge.svg",
+      "sha256": "112e16414cdcda106b34137761614bb6b2edf699a6043669bd78502b3b296c51",
+      "androidSha256": "112e16414cdcda106b34137761614bb6b2edf699a6043669bd78502b3b296c51",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-floating-islands.svg",
+      "sha256": "ef0304fb02a24cbf87cf79db4c5d2f78859adf6bb2d5289ec2d24c898f2a1016",
+      "androidSha256": "ef0304fb02a24cbf87cf79db4c5d2f78859adf6bb2d5289ec2d24c898f2a1016",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-gallery-portal.svg",
+      "sha256": "b8fec87aac9d3336884def2898d66c3804cc1924724d5a60c6380ad6063a4192",
+      "androidSha256": "b8fec87aac9d3336884def2898d66c3804cc1924724d5a60c6380ad6063a4192",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-grand-stage.svg",
+      "sha256": "cf6302643f59d6a046bf2cc4e0617b9603998d073c4f809e10a0a6a9b29843a6",
+      "androidSha256": "cf6302643f59d6a046bf2cc4e0617b9603998d073c4f809e10a0a6a9b29843a6",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-helix-steps.svg",
+      "sha256": "cccd3ff8234f90f17e99c6287c3a4f03b84a700b71f25afaa758e57d56a8d44d",
+      "androidSha256": "cccd3ff8234f90f17e99c6287c3a4f03b84a700b71f25afaa758e57d56a8d44d",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-kinetic-fan.svg",
+      "sha256": "af53213492d98842959734567ab49d45502c0382252ff12bb6514e3c92c42cfb",
+      "androidSha256": "af53213492d98842959734567ab49d45502c0382252ff12bb6514e3c92c42cfb",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-obsidian.svg",
+      "sha256": "34592b11c1be41dec91c70f88017cafb954851dcc594d9ca9e95b8970fc7518a",
+      "androidSha256": "34592b11c1be41dec91c70f88017cafb954851dcc594d9ca9e95b8970fc7518a",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-orbit-rings.svg",
+      "sha256": "881d7868dbe242abf58c8eefdadec942e2e817f830e88e7147ba3eebf367efb1",
+      "androidSha256": "881d7868dbe242abf58c8eefdadec942e2e817f830e88e7147ba3eebf367efb1",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-orbital.svg",
+      "sha256": "52f124bdc8933b86121bd412d521f2058e8e48327b432009251dd2a9fce7599e",
+      "androidSha256": "52f124bdc8933b86121bd412d521f2058e8e48327b432009251dd2a9fce7599e",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-perspective-bookshelf.svg",
+      "sha256": "cbc1a9fcf917961e771603027feb8ed73c1ad2973524bcd9513e812a3013a450",
+      "androidSha256": "cbc1a9fcf917961e771603027feb8ed73c1ad2973524bcd9513e812a3013a450",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-prism.svg",
+      "sha256": "f8166588be9985a35c9fddaac12b4ef28787d62e2e39272d0ef343f1441e7da2",
+      "androidSha256": "f8166588be9985a35c9fddaac12b4ef28787d62e2e39272d0ef343f1441e7da2",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-shutter-gate.svg",
+      "sha256": "20af4d96001fe76e6fed2e53c1e7cfa2ed97c2cf069b6779c43b585557595605",
+      "androidSha256": "20af4d96001fe76e6fed2e53c1e7cfa2ed97c2cf069b6779c43b585557595605",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-split-wings.svg",
+      "sha256": "67959d9aec7f5735b8c3123051f0e05542e6060e5d8dd032059cdc4f4f153a13",
+      "androidSha256": "67959d9aec7f5735b8c3123051f0e05542e6060e5d8dd032059cdc4f4f153a13",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-turntable.svg",
+      "sha256": "d5fd2cb76fed413f77b86940b58e4fba47b461e551f51d7c7131e1f9a7934641",
+      "androidSha256": "d5fd2cb76fed413f77b86940b58e4fba47b461e551f51d7c7131e1f9a7934641",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-twin-rails.svg",
+      "sha256": "aed5d731f5395783cbab9f6f1aff4342f66028cb7b607a70553302e87669f02c",
+      "androidSha256": "aed5d731f5395783cbab9f6f1aff4342f66028cb7b607a70553302e87669f02c",
+      "modifiedForPlatform": false
+    },
+    {
+      "path": "assets/interface-logos/04-wave-crest.svg",
+      "sha256": "5db2e90de7c2c22d4979c5d37fc975c9207e49062eb5a3f847e995439c611ceb",
+      "androidSha256": "5db2e90de7c2c22d4979c5d37fc975c9207e49062eb5a3f847e995439c611ceb",
       "modifiedForPlatform": false
     },
     {

@@ -23,6 +23,13 @@ public final class Policies {
         String[] a=candidate.split("\\."),b=current.split("\\.");
         for(int i=0;i<3;i++){int compare=Integer.compare(Integer.parseInt(a[i]),Integer.parseInt(b[i]));if(compare!=0)return compare>0;}return false;
     }
+    static boolean transientFailure(Exception error) {
+        return error instanceof java.net.SocketTimeoutException || error instanceof java.net.ConnectException
+            || error instanceof java.net.UnknownHostException || String.valueOf(error.getMessage()).matches("Service unavailable [(]HTTP (408|500|502|503|504)[)]. Try again[.]");
+    }
+    static boolean sameRuntime(long current,long candidate) {
+        return current>0 && candidate>0 && Math.abs(current-candidate)<=Math.max(2,Math.min(10,current*0.001));
+    }
     public static boolean eligibleResource(int type,int wantedSeason,int wantedEpisode,int season,int episode,int membership,boolean locked,int quality,long size,long duration) {
         return membership==0&&!locked&&quality>0&&quality<=2160&&size>=0&&duration>=0
             &&!(duration>0&&size>0&&size<3145728)

@@ -16,7 +16,7 @@ import javax.net.ssl.HttpsURLConnection;
 public final class Api {
     static final String NATIVE="https://api6.aoneroom.com",PREFIX="/wefeed-mobile-bff";
     static final String WEB="https://h5-api.aoneroom.com/wefeed-h5api-bff";
-    static final String UA="MovieBoxAndroidTV/0.2.0 (Android "+Build.VERSION.RELEASE+"; "+Build.MODEL+")";
+    static final String UA="MovieBoxAndroidTV/0.2.1 (Android "+Build.VERSION.RELEASE+"; "+Build.MODEL+")";
     private volatile String webToken="",nativeToken="";
     private final JSONObject client;
     private final Map<String,JSONObject> resourceContext=new java.util.concurrent.ConcurrentHashMap<>();
@@ -84,21 +84,144 @@ public final class Api {
     public List<String> suggest(String keyword) throws Exception {warm();Object response=request("/subject-api/search-suggest",args("keyword",keyword,"perPage",8,"resultMode",0),null,true);List<String> result=new ArrayList<>();for(JSONObject item:items(response)){String text=item.optString("title",item.optString("keyword"));if(!text.isEmpty())result.add(text);}return result;}
     public JSONObject detail(JSONObject subject) throws Exception {warm();JSONObject result=(JSONObject)request("/subject-api/get",args("host",NATIVE,"subjectId",subject.getString("subjectId")),null,true);if(result.optInt("subjectType")==2){JSONObject seasons=(JSONObject)request("/subject-api/season-info",args("host",NATIVE,"subjectId",subject.getString("subjectId")),null,true);result.put("seasons",seasons.optJSONArray("seasons"));}return result;}
     private JSONObject resources(JSONObject subject,int season,int episode,int quality) throws Exception{return (JSONObject)request("/subject-api/resource",args("host",NATIVE,"subjectId",subject.getString("subjectId"),"page",1,"perPage",20,"all",0,"startPosition",1,"endPosition",1,"pagerMode",season>0?2:0,"resolution",quality,"se",season,"epFrom",episode,"epTo",episode),null,true);}
-    public List<JSONObject> playback(JSONObject subject,int season,int episode) throws Exception {
-        warm();int type=subject.optInt("subjectType");if(type==1){season=0;episode=0;}else if(type==2&&(season<1||episode<1))throw new IOException("Choose a season and episode first.");
-        JSONObject first=resources(subject,season,episode,1080);Map<Integer,JSONObject> selected=new TreeMap<>(Collections.reverseOrder());Set<Integer> locked=new HashSet<>(),allowed=new HashSet<>();
-        JSONArray qualities=first.optJSONArray("collectionResolutions");if(qualities!=null)for(int i=0;i<qualities.length();i++){JSONObject row=qualities.getJSONObject(i);int q=row.optInt("resolution");if(row.optInt("requireMemberType")>0)locked.add(q);else if(q>0&&q<=2160)allowed.add(q);}
-        List<JSONObject> batches=new ArrayList<>();batches.add(first);
-        // Additional quality lookup is bounded; a failure never discards the first usable source.
-        for(int q:allowed)if(q!=1080)try{batches.add(resources(subject,season,episode,q));}catch(Exception ignored){}
+    private static final java.util.regex.Pattern BAD_OFFER=java.util.regex.Pattern.compile(
+        "(?i)(?<![a-z0-9])((hd|hq)?[ ._-]?cam(rip|print)?|ts|tc|telecine|telesync|trailer|teaser|preview|screener|low quality|coming soon|unavailable)(?![a-z0-9])");
+    private static boolean usable(JSONObject row){
+        if(row!=null&&row.has("isAvailable")&&!row.optBoolean("isAvailable")&&row.optInt("isAvailable")!=1)return false;
+        if(row==null||row.has("hasResource")&&!row.optBoolean("hasResource")&&row.optInt("hasResource")!=1)return false;
+        for(String field:new String[]{"isCam","isCAM","cam","isTrailer","isPreview","isComingSoon","isForbid","limited","vipLocked","vip_locked","isVip","locked","requireMemberType","requiredVipLevel","isUnavailable","isLowQuality"})
+            if(!row.optString(field).matches("(?i)false|0|"))return false;
+        for(String field:new String[]{"title","name","quality","qualityTag","qualityLabel","versionName","resourceName","fileName","status","tags","labels","corner"})
+            if(BAD_OFFER.matcher(row.optString(field)).find())return false;
+        return !row.has("accessStrategy")||usable(row.optJSONObject("accessStrategy"));
+    }
+    private static boolean validAddress(String link){
+        try{URI uri=new URI(link);return "https".equals(uri.getScheme())&&uri.getHost()!=null&&uri.getUserInfo()==null&&uri.getPath().length()>1;}
+        catch(Exception e){return false;}
+    }
+    private static boolean featuredCandidate(JSONObject row){
+        String country=row.optString("countryName",row.optString("country",row.optString("countryCode")));
+        String lang=row.optString("originalLanguage",row.optString("originalLanguageCode",row.optString("language",row.optString("lanCode")))).split("[-_]")[0];
+        boolean us=country.matches("(?i)us|usa|united states( of america)?")&&lang.matches("(?i)en|eng|english|");
+        boolean india=country.matches("(?i)in|india|ind")&&(lang.matches("(?i)hi|hin|hindi")||
+            (lang.isEmpty()&&(row.optString("industry")+" "+row.optString("genre")+" "+row.optString("tags")).toLowerCase(Locale.ROOT).contains("bollywood")));
+        if(!(us||india)||!usable(row)||row.optString("title").trim().matches("(?i)unknown|untitled|n/a|")||
+            row.optString("subjectId").matches("0|")||row.optJSONObject("cover")==null||!validAddress(row.optJSONObject("cover").optString("url")))return false;
+        int type=row.optInt("subjectType");
+        if(type!=1&&type!=2)return false;
+        JSONObject season=type==2?row.optJSONObject("currentSeason"):null;
+        if(season!=null&&!usable(season))return false;
+        String date=row.optString("releaseDate");
+        if(type==2)date=season==null?row.optString("seasonReleaseDate",date):season.optString("releaseDate",date);
+        java.text.SimpleDateFormat fmt=new java.text.SimpleDateFormat("yyyy-MM-dd",Locale.US);fmt.setLenient(false);
+        try{
+            long days=fmt.parse(fmt.format(new Date())).getTime()-fmt.parse(date).getTime();
+            if(days<0||days>365L*86400000)return false;
+        }catch(Exception e){return false;}
+        for(String key:new String[]{"rank","popularityRank","trendingRank","isTrending","isPopular","trending","imdbVotes","imdbRatingCount","imdbVoteCount"})
+            if(row.optBoolean(key)||row.optInt(key)>=(key.startsWith("imdb")?1000:1))return true;
+        return false;
+    }
+    List<JSONObject> featured(List<JSONObject> rows,java.util.concurrent.Callable<Boolean> stale){
+        List<JSONObject> shuffled=new ArrayList<>(rows),result=new ArrayList<>();
+        Collections.shuffle(shuffled);
+        Set<String> ids=new HashSet<>(),names=new HashSet<>(),covers=new HashSet<>();int remaining=8;
+        for(JSONObject subject:shuffled)try{
+            if(remaining==0||stale.call())break;
+            if(!featuredCandidate(subject))continue;
+            String name=subject.optString("title").toLowerCase(Locale.ROOT).replaceFirst("\\s*\\[[a-z]+\\]$","").trim();
+            if(!ids.add(subject.optString("subjectId"))||!names.add(name)||!covers.add(subject.getJSONObject("cover").getString("url").split("\\?")[0]))continue;
+            JSONObject season=subject.optJSONObject("currentSeason");int type=subject.optInt("subjectType");
+            int se=type==1?0:season!=null?season.optInt("se",1):subject.optInt("currentSeason",subject.optInt("seasonNumber",1));
+            int ep=type==1?0:season!=null?season.optInt("firstEpisode",1):1;
+            if(type==2&&(se<1||ep<1))continue;
+            remaining--;warm();JSONObject batch=resources(subject,se,ep,1080);
+            if(!usable(batch))continue;
+            Playback policy=new Playback();restrictions(policy,batch,true);
+            JSONArray list=batch.optJSONArray("list");
+            if(list==null)continue;
+            boolean clean=false;
+            for(int i=0;i<list.length();i++){
+                JSONObject row=list.optJSONObject(i);if(row==null)continue;
+                int q=row.optInt("resolution",batch.optInt("resolution"));
+                long size=row.optLong("size"),duration=row.optLong("duration");
+                String link=row.optString("resourceLink");
+                if(policy.locked.contains(q)||link.isEmpty()||!Policies.eligibleResource(type,se,ep,row.optInt("se"),row.optInt("ep"),row.optInt("requireMemberType"),row.optBoolean("vipLocked"),q,size,duration))continue;
+                if(!usable(row)||size<3145728||duration<300||!validAddress(link)||BAD_OFFER.matcher(new URI(link).getPath()).find()){
+                    clean=false;break;
+                }
+                clean=true;
+            }
+            if(clean)result.add(subject);
+        }catch(Exception error){break;}
+        return result;
+    }
+    static final class Playback {
+        final List<JSONObject> streams=new ArrayList<>();
+        final Set<Integer> allowed=new TreeSet<>(Collections.reverseOrder()), locked=new HashSet<>();
+        final List<Integer> retry=new ArrayList<>();
+    }
+    private static void restrictions(Playback result,JSONObject batch,boolean initial){
+        JSONArray qualities=batch.optJSONArray("collectionResolutions");
+        if(qualities!=null)for(int i=0;i<qualities.length();i++){
+            JSONObject row=qualities.optJSONObject(i);if(row==null)continue;
+            int q=row.optInt("resolution");
+            if(row.optInt("requireMemberType")!=0||row.optBoolean("vipLocked"))result.locked.add(q);
+            else if(initial&&q>0&&q<=2160)result.allowed.add(q);
+        }
+        JSONArray list=batch.optJSONArray("list");
+        if(list!=null)for(int i=0;i<list.length();i++){
+            JSONObject row=list.optJSONObject(i);if(row==null)continue;
+            if(row.optInt("requireMemberType")!=0||row.optBoolean("vipLocked"))
+                result.locked.add(row.optInt("resolution",batch.optInt("resolution")));
+        }
+    }
+    private List<JSONObject> playable(Playback result,List<JSONObject> batches,JSONObject subject,int season,int episode,boolean recovery) throws JSONException {
+        Map<Integer,JSONObject> selected=new TreeMap<>(Collections.reverseOrder());
+        int type=subject.optInt("subjectType");
         for(JSONObject batch:batches){JSONArray list=batch.optJSONArray("list");if(list==null)continue;for(int i=0;i<list.length();i++){
             JSONObject row=list.getJSONObject(i);int q=row.optInt("resolution",batch.optInt("resolution"));
-            if(locked.contains(q)||!Policies.eligibleResource(type,season,episode,row.optInt("se"),row.optInt("ep"),row.optInt("requireMemberType"),row.optBoolean("vipLocked"),q,row.optLong("size"),row.optLong("duration")))continue;
+            if(recovery&&(q<=480||(!result.allowed.isEmpty()&&!result.allowed.contains(q))||!validAddress(row.optString("resourceLink"))))continue;
+            if(result.locked.contains(q)||!Policies.eligibleResource(type,season,episode,row.optInt("se"),row.optInt("ep"),row.optInt("requireMemberType"),row.optBoolean("vipLocked"),q,row.optLong("size"),row.optLong("duration")))continue;
             String link=row.optString("resourceLink");if(!link.startsWith("https://"))continue;
+            row.put("resolution",q);
             JSONObject old=selected.get(q);if(old==null||row.optLong("size")>old.optLong("size"))selected.put(q,row);
             resourceContext.put(subject.optString("subjectId")+":"+row.optString("resourceId"),row);
         }}
-        if(selected.isEmpty())throw new IOException("No playable unlocked source is available for this selection.");return new ArrayList<>(selected.values());
+        return new ArrayList<>(selected.values());
+    }
+    public Playback playback(JSONObject subject,int season,int episode) throws Exception {
+        warm();int type=subject.optInt("subjectType");if(type==1){season=0;episode=0;}else if(type==2&&(season<1||episode<1))throw new IOException("Choose a season and episode first.");
+        Playback result=new Playback();
+        JSONObject first=resources(subject,season,episode,1080);
+        restrictions(result,first,true);
+        List<JSONObject> batches=new ArrayList<>();batches.add(first);
+        boolean retryable=true;
+        for(int q:result.allowed)if(q!=1080&&!result.locked.contains(q)){
+            try{
+                JSONObject batch=resources(subject,season,episode,q);
+                restrictions(result,batch,false);batches.add(batch);
+            }catch(Exception error){if(!Policies.transientFailure(error)){retryable=false;break;}}
+        }
+        result.streams.addAll(playable(result,batches,subject,season,episode,false));
+        if(result.streams.isEmpty())throw new IOException("No playable unlocked source is available for this selection.");
+        if(retryable&&result.locked.isEmpty()&&result.streams.size()==1&&result.streams.get(0).optInt("resolution")==480){
+            if(result.allowed.isEmpty())result.retry.add(1080);
+            for(int q:result.allowed)if(q>480&&!result.locked.contains(q)&&result.retry.size()<3)result.retry.add(q);
+        }
+        return result;
+    }
+    List<JSONObject> refreshQualities(Playback result,JSONObject subject,int season,int episode) throws JSONException {
+        if(subject.optInt("subjectType")==1)season=episode=0;
+        List<JSONObject> batches=new ArrayList<>();
+        for(int q:result.retry){
+            if(result.locked.contains(q))continue;
+            try{
+                JSONObject batch=resources(subject,season,episode,q);
+                restrictions(result,batch,false);batches.add(batch);
+            }catch(Exception error){if(!Policies.transientFailure(error))break;}
+        }
+        return playable(result,batches,subject,season,episode,true);
     }
     public List<JSONObject> captions(JSONObject subject,JSONObject stream) throws Exception {
         JSONArray ext=stream.optJSONArray("extCaptions");if(ext!=null&&ext.length()>0)return items(ext);

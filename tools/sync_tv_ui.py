@@ -4,6 +4,7 @@ Only platform adapters and platform-specific copy are changed. Native Android
 networking, playback, keyboard and lifecycle live outside the shared design.
 """
 import argparse,hashlib,json,re,shutil
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
@@ -21,6 +22,9 @@ def edit(name,old,new):
     if old not in text:raise SystemExit('Missing platform adapter marker: '+name)
     path.write_text(text.replace(old,new),encoding='utf-8')
 
+source_version=ET.parse(source/'config.xml').getroot().attrib['version']
+android_version=json.loads((root/'release.json').read_text(encoding='utf-8'))['source_version']
+edit('index.html','MovieBox '+source_version,'MovieBox '+android_version)
 edit('index.html','width=1920, initial-scale=1','width=1920')
 edit('index.html','<script src="js/theme-bootstrap.js"></script>','<script src="js/android-preflight.js"></script><script src="js/android-bootstrap.js"></script><script src="js/theme-bootstrap.js"></script>')
 edit('index.html','<script src="$WEBAPIS/webapis/webapis.js"></script>','')
@@ -43,12 +47,12 @@ edit('js/app.js',"if (global.tizen && tizen.application) tizen.application.getCu
 edit('js/app.js',"$('settings-platform').textContent = global.tizen ?", "$('settings-platform').textContent = global.MovieBoxAndroidEnvironment ? 'Android TV · Saved titles and subtitles stay on this TV.' : global.tizen ?")
 edit('js/app.js',"localStorage.setItem('moviebox-tv-library-backup',serialized);", "localStorage.setItem('moviebox-tv-library-backup',serialized);if(global.MovieBoxAndroidBridge)global.MovieBoxAndroidBridge.saveState(serialized);")
 edit('js/app.js',"global.MovieBoxTV =", "global.MovieBoxAndroidFlush=function(){if(player.active){saveProgress(player.position,player.duration);}persist(true);};\n  global.MovieBoxTV =")
-edit('js/releases.js',"REPOSITORY = 'emransm877/moviebox-tizen', VERSION = '0.9.3'", "REPOSITORY = 'emransm877/moviebox-android-tv', VERSION = '"+json.loads((root/'release.json').read_text(encoding='utf-8'))['source_version']+"'")
+edit('js/releases.js',"REPOSITORY = 'emransm877/moviebox-tizen', VERSION = '"+ET.parse(source/'config.xml').getroot().attrib['version']+"'", "REPOSITORY = 'emransm877/moviebox-android-tv', VERSION = '"+json.loads((root/'release.json').read_text(encoding='utf-8'))['source_version']+"'")
 for name in ['android-preflight.js','android-bootstrap.js','android-adapter.js']:
     shutil.copyfile(root/'platform'/name,target/'js'/name)
 shutil.copyfile(root/'platform/android-platform.css',target/'css/android-platform.css')
 for record in records:
     path=target/record['path'];record['androidSha256']=hashlib.sha256(path.read_bytes()).hexdigest();record['modifiedForPlatform']=record['sha256']!=record['androidSha256']
     if path.suffix=='.css' and record['modifiedForPlatform']:raise SystemExit('Shared stylesheet was modified: '+str(path))
-(root/'ui-source.json').write_text(json.dumps({'sourceProject':'emransm877/moviebox-tizen','sourceVersion':'0.9.3 source branch','files':records},indent=2),encoding='utf-8')
+(root/'ui-source.json').write_text(json.dumps({'sourceProject':'emransm877/moviebox-tizen','sourceVersion':ET.parse(source/'config.xml').getroot().attrib['version']+' candidate','files':records},indent=2),encoding='utf-8')
 print('Copied',len(records),'shared UI assets; original stylesheets remain byte-identical.')

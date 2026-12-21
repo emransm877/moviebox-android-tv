@@ -37,3 +37,5 @@ for path in ROOT.glob('docs/*.md'):
     for target in re.findall(r'!?\[[^\]\n]*\]\(([^)\s]+)\)',path.read_text(encoding='utf-8')):
         if '://' not in target and not target.startswith('#'):assert (path.parent/target.split('#')[0]).exists(),(path,target)
 print('Release identity, versions, APK filename, updater and shared UI hashes are consistent.')
+
+assert 'MovieBox '+version in (ROOT/'app/src/main/assets/tv-ui/index.html').read_text(encoding='utf-8')

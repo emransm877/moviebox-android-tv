@@ -18,6 +18,8 @@ import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.datasource.DefaultDataSource;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 import androidx.media3.ui.PlayerView;
+import androidx.media3.ui.CaptionStyleCompat;
+import androidx.media3.ui.SubtitleView;
 import androidx.media3.session.MediaSession;
 import org.json.*;
 import java.io.*;
@@ -120,19 +122,31 @@ public class TvActivity extends Activity {
     private void showTitles(List<JSONObject> titles,boolean append){
         if(append&&grid!=null&&grid.getAdapter() instanceof Posters){Posters adapter=(Posters)grid.getAdapter();Set<String> ids=new HashSet<>();for(JSONObject item:adapter.items)ids.add(item.optString("subjectId"));for(JSONObject item:titles)if(ids.add(item.optString("subjectId")))adapter.items.add(item);adapter.notifyDataSetChanged();return;}
         content.removeAllViews();if(titles.isEmpty()){content.addView(text("Nothing here yet. Browse titles or try another search.",18));return;}
-        grid=new RecyclerView(this);int columns=themeLayout.equals("sidebar")?5:6;GridLayoutManager manager=new GridLayoutManager(this,columns);manager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup(){public int getSpanSize(int position){return route.equals("Discover")&&position==0?columns:1;}});grid.setLayoutManager(manager);grid.setClipToPadding(false);grid.setPadding(dp(5),dp(10),dp(5),dp(15));grid.setItemAnimator(null);grid.setAdapter(new Posters(titles));content.addView(grid,new LinearLayout.LayoutParams(-1,0,1));
+        grid=new RecyclerView(this);int columns=themeLayout.equals("sidebar")?5:6;GridLayoutManager manager=new GridLayoutManager(this,columns);manager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup(){public int getSpanSize(int position){return position==0&&grid.getAdapter() instanceof Posters&&((Posters)grid.getAdapter()).featured?columns:1;}});grid.setLayoutManager(manager);grid.setClipToPadding(false);grid.setPadding(dp(5),dp(10),dp(5),dp(15));grid.setItemAnimator(null);grid.setAdapter(new Posters(titles));content.addView(grid,new LinearLayout.LayoutParams(-1,0,1));
         if(route.equals("Movies")||route.equals("TV Shows")){Button more=button("Load more","Load next catalogue page",()->{final int next=page+1;work(()->api.catalogue(route.equals("Movies")?1:2,next,filters),items->{page=next;showTitles(items,true);status.setText(items.isEmpty()?"No more titles available.":"Loaded page "+page);});});content.addView(more);}
         ui.post(()->{if(route.equals("Discover")&&heroHeader!=null)heroHeader.watch.requestFocus();else if(grid!=null&&grid.getChildCount()>0)grid.getChildAt(0).requestFocus();});
     }
     private class Posters extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-        final List<JSONObject> items;Posters(List<JSONObject> value){items=new ArrayList<>(value);setHasStableIds(false);if(route.equals("Discover")){List<JSONObject> latest=new ArrayList<>(items);Collections.sort(latest,(a,b)->b.optString("releaseDate").compareTo(a.optString("releaseDate")));heroSlides=new ArrayList<>(latest.subList(0,Math.min(100,latest.size())));Collections.shuffle(heroSlides);for(int n=0;n<heroSlides.size();n++)if(!bannerUrl(heroSlides.get(n)).isEmpty()){Collections.swap(heroSlides,0,n);break;}heroIndex=0;}}
-        @Override public int getItemViewType(int position){return route.equals("Discover")&&position==0?1:0;}
+        final List<JSONObject> items;
+        boolean featured;
+        Posters(List<JSONObject> value){
+            items=new ArrayList<>(value);setHasStableIds(false);
+            if(route.equals("Discover")){
+                heroSlides=new ArrayList<>();heroIndex=0;
+                int request=generation;
+                work(()->api.featured(value,()->generation!=request),offers->{
+                    if(grid==null||grid.getAdapter()!=this||offers.isEmpty())return;
+                    heroSlides=offers;featured=true;notifyItemInserted(0);
+                });
+            }
+        }
+        @Override public int getItemViewType(int position){return featured&&position==0?1:0;}
         @Override public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent,int type){if(type==1){heroHeader=new HeroHeader();return new RecyclerView.ViewHolder(heroHeader){};}LinearLayout card=column();card.setPadding(dp(7),dp(7),dp(7),dp(7));card.setFocusable(true);card.setClickable(true);card.setBackground(rounded(Color.TRANSPARENT));focusEffect(card,1.045f);RecyclerView.LayoutParams lp=new RecyclerView.LayoutParams(-1,dp(251));lp.setMargins(dp(5),dp(5),dp(5),dp(9));card.setLayoutParams(lp);ImageView cover=new ImageView(TvActivity.this);cover.setScaleType(ImageView.ScaleType.FIT_CENTER);card.addView(cover,new LinearLayout.LayoutParams(-1,dp(193)));TextView title=text("",14);title.setMaxLines(2);title.setEllipsize(android.text.TextUtils.TruncateAt.END);card.addView(title);return new Poster(card,cover,title);}
-        @Override public void onBindViewHolder(RecyclerView.ViewHolder raw,int position){if(getItemViewType(position)==1){((HeroHeader)raw.itemView).update();return;}Poster holder=(Poster)raw;JSONObject item=items.get(position-(route.equals("Discover")?1:0));holder.title.setText((selected.contains(item.optString("subjectId"))?"✓ ":"")+item.optString("title"));holder.itemView.setContentDescription(item.optString("title"));loadPoster(holder.cover,coverUrl(item));holder.itemView.setOnClickListener(v->{if(selectionMode){String id=item.optString("subjectId");if(!selected.add(id))selected.remove(id);int bound=holder.getBindingAdapterPosition();if(bound!=RecyclerView.NO_POSITION)notifyItemChanged(bound);}else openDetail(item);});}
+        @Override public void onBindViewHolder(RecyclerView.ViewHolder raw,int position){if(getItemViewType(position)==1){((HeroHeader)raw.itemView).update();return;}Poster holder=(Poster)raw;JSONObject item=items.get(position-(featured?1:0));holder.title.setText((selected.contains(item.optString("subjectId"))?"✓ ":"")+item.optString("title"));holder.itemView.setContentDescription(item.optString("title"));loadPoster(holder.cover,coverUrl(item));holder.itemView.setOnClickListener(v->{if(selectionMode){String id=item.optString("subjectId");if(!selected.add(id))selected.remove(id);int bound=holder.getBindingAdapterPosition();if(bound!=RecyclerView.NO_POSITION)notifyItemChanged(bound);}else openDetail(item);});}
         @Override public void onViewRecycled(RecyclerView.ViewHolder raw){if(raw instanceof Poster){Poster holder=(Poster)raw;holder.cover.setTag(null);holder.cover.setImageDrawable(null);}else ((HeroHeader)raw.itemView).stop();}
         @Override public void onViewAttachedToWindow(RecyclerView.ViewHolder holder){if(holder.itemView instanceof HeroHeader)((HeroHeader)holder.itemView).start();}
         @Override public void onViewDetachedFromWindow(RecyclerView.ViewHolder holder){if(holder.itemView instanceof HeroHeader)((HeroHeader)holder.itemView).stop();}
-        @Override public int getItemCount(){return items.size()+(route.equals("Discover")?1:0);}
+        @Override public int getItemCount(){return items.size()+(featured?1:0);}
     }
     private class HeroHeader extends LinearLayout {
         final FrameLayout hero;final ImageView art,watermark;final TextView name,metadata,counter;final Button watch;Button pause;boolean rotating=true,attached=false;
@@ -194,16 +208,49 @@ public class TvActivity extends Activity {
     private void episodeMenu(boolean inPlayer){if(seasons.isEmpty())return;if(inPlayer){showEpisodeDrawer();return;}String[] names=new String[seasons.size()];int i=0;for(int number:seasons.keySet())names[i++]="Season "+number;new AlertDialog.Builder(this).setTitle("Choose season").setItems(names,(dialog,which)->{season=new ArrayList<>(seasons.keySet()).get(which);episode=seasons.get(season)[0];renderDetail();}).show();}
     private void playSelection(JSONObject selection,int requestedSeason,int requestedEpisode,boolean fresh){
         releasePlayer();generation++;currentAudio=selection;season=requestedSeason;episode=requestedEpisode;status.setText("Opening video…");
-        work(()->api.playback(selection,requestedSeason,requestedEpisode),result->{streams=result;streamIndex=0;captions=new ArrayList<>();long resume=fresh?0:library.position(subject,season,episode);startStream(resume,true,null);loadCaptions();});}
+        work(()->api.playback(selection,requestedSeason,requestedEpisode),result->{
+            streams=result.streams;streamIndex=0;captions=new ArrayList<>();
+            long resume=fresh?0:library.position(subject,season,episode);
+            startStream(resume,true,null);loadCaptions();
+            if(!result.retry.isEmpty())scheduleQualityRefresh(result,selection,requestedSeason,requestedEpisode);
+        });
+    }
+    private void scheduleQualityRefresh(Api.Playback result,JSONObject selection,int se,int ep){
+        int request=generation;
+        ui.postDelayed(()->{
+            if(player==null||request!=generation||streams!=result.streams)return;
+            network.execute(()->{
+                if(request!=generation)return;
+                try{
+                    List<JSONObject> extra=api.refreshQualities(result,selection,se,ep);
+                    ui.post(()->{
+                        if(player==null||request!=generation||streams!=result.streams)return;
+                        long duration=streams.get(0).optLong("duration");
+                        if(duration<=0)duration=player.getDuration()/1000;
+                        // Append so even an open quality dialog keeps its current selection and indices.
+                        for(JSONObject row:extra)if(Policies.sameRuntime(duration,row.optLong("duration")))streams.add(row);
+                    });
+                }catch(JSONException ignored){/* Keep the active source and controls available. */}
+            });
+        },2500);
+    }
     private MediaItem mediaItem(JSONObject source,File subtitle,String language){MediaItem.Builder item=new MediaItem.Builder().setUri(source.optString("resourceLink"));if(subtitle!=null){String mime=subtitle.getName().endsWith(".vtt")?MimeTypes.TEXT_VTT:MimeTypes.APPLICATION_SUBRIP;item.setSubtitleConfigurations(Collections.singletonList(new MediaItem.SubtitleConfiguration.Builder(Uri.fromFile(subtitle)).setMimeType(mime).setLanguage(language).setSelectionFlags(C.SELECTION_FLAG_DEFAULT).build()));}return item.build();}
     private void startStream(long position,boolean play,File subtitle){
         if(player!=null){saveProgress(false);if(mediaSession!=null){mediaSession.release();mediaSession=null;}player.release();player=null;}
         root.removeAllViews();playerRoot=new FrameLayout(this);playerRoot.setBackgroundColor(Color.BLACK);root.addView(playerRoot,new FrameLayout.LayoutParams(-1,-1));
         video=new PlayerView(this);video.setUseController(false);video.setKeepScreenOn(true);video.setFocusable(false);playerRoot.addView(video,new FrameLayout.LayoutParams(-1,-1));
+        SubtitleView subtitles=video.getSubtitleView();
+        if(subtitles!=null){
+            subtitles.setApplyEmbeddedStyles(false);
+            int savedSize=library.settings().optInt("subtitleSize",0);
+            if(savedSize>0)subtitles.setFixedTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,savedSize);
+            else subtitles.setFixedTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,14);
+            subtitles.setStyle(new CaptionStyleCompat(Color.WHITE,Color.TRANSPARENT,Color.TRANSPARENT,
+                    CaptionStyleCompat.EDGE_TYPE_NONE,Color.TRANSPARENT,Typeface.DEFAULT));
+        }
         DefaultHttpDataSource.Factory http=new DefaultHttpDataSource.Factory().setUserAgent(Api.UA).setConnectTimeoutMs(8000).setReadTimeoutMs(10000).setAllowCrossProtocolRedirects(false);
         player=new ExoPlayer.Builder(this).setMediaSourceFactory(new DefaultMediaSourceFactory(new DefaultDataSource.Factory(this,http))).setReleaseTimeoutMs(1000).setLoadControl(new DefaultLoadControl.Builder().setBufferDurationsMs(8000,30000,800,1500).setPrioritizeTimeOverSizeThresholds(true).build()).build();video.setPlayer(player);mediaSession=new MediaSession.Builder(this,player).build();player.setAudioAttributes(new androidx.media3.common.AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(),true);
         player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon().setPreferredTextLanguage(library.settings().optString("subtitleLanguage","en")).build());
-        float font=library.settings().optInt("subtitleSize",24);if(video.getSubtitleView()!=null)video.getSubtitleView().setFixedTextSize(android.util.TypedValue.COMPLEX_UNIT_SP,font);
         buffering=new ProgressBar(this);FrameLayout.LayoutParams spinner=new FrameLayout.LayoutParams(dp(48),dp(48),Gravity.CENTER);playerRoot.addView(buffering,spinner);buffering.setVisibility(View.GONE);
         controls=column();controls.setPadding(dp(18),dp(14),dp(18),dp(12));controls.setBackgroundColor(0xe6101519);FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM);playerRoot.addView(controls,lp);
         TextView caption=text(subject.optString("title")+(season>0?" · S"+season+" E"+episode:""),17);controls.addView(caption);
@@ -235,7 +282,16 @@ public class TvActivity extends Activity {
     private void showEpisodeDrawer(){if(player==null||seasons.isEmpty()||drawerOpen)return;drawerOpen=true;ui.removeCallbacks(hideControls);episodeDrawer=new FrameLayout(this);episodeDrawer.setBackgroundColor(panel);FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(dp(330),-1,Gravity.END);playerRoot.addView(episodeDrawer,lp);ScrollView scroll=new ScrollView(this);LinearLayout list=column();list.setPadding(dp(18),dp(20),dp(18),dp(18));list.addView(text("Seasons & episodes",23));Button close=button("Close","Close episodes",this::hideEpisodeDrawer);list.addView(close);for(Map.Entry<Integer,int[]> entry:seasons.entrySet()){list.addView(text("Season "+entry.getKey(),18));for(int number:entry.getValue()){int se=entry.getKey();Button choice=button((se==season&&number==episode?"▶ ":"")+"Episode "+number,"Play season "+se+" episode "+number,()->playSelection(currentAudio,se,number,true));list.addView(choice);}}scroll.addView(list);episodeDrawer.addView(scroll);episodeDrawer.setTranslationX(dp(330));episodeDrawer.animate().translationX(0).setDuration(180).start();close.requestFocus();}
     private void hideEpisodeDrawer(){if(!drawerOpen)return;drawerOpen=false;if(episodeDrawer!=null)playerRoot.removeView(episodeDrawer);showControls(true);}
     private void settings(){content.addView(text("Make it yours",24));addButton(content,button("Theme: "+themeName,"Choose theme",()->new AlertDialog.Builder(this).setTitle("Theme").setItems(new String[]{"Obsidian Cinema","Orbital","Prism","Aurora","Eclipse"},(dialog,which)->{try{library.settings().put("theme",new String[]{"obsidian","orbital","prism","aurora","eclipse"}[which]);library.save();applyTheme();root.setBackgroundColor(bg);browse("Settings");}catch(Exception e){problem(e);}}).show()));
-        addButton(content,button("Subtitle size: "+library.settings().optInt("subtitleSize",24)+" sp","Change subtitle size",()->new AlertDialog.Builder(this).setTitle("Subtitle size").setItems(new String[]{"18","22","24","28","32"},(dialog,which)->{try{library.settings().put("subtitleSize",new int[]{18,22,24,28,32}[which]);library.save();browse("Settings");}catch(Exception e){problem(e);}}).show()));
+        int size=library.settings().optInt("subtitleSize",0);
+        addButton(content,button("Subtitle size: "+(size>0?size+" sp":"14 px"),"Change subtitle size",()->
+            new AlertDialog.Builder(this).setTitle("Subtitle size").setItems(
+                new String[]{"Default (14 px)","18 sp","22 sp","24 sp","28 sp","32 sp"},(dialog,which)->{
+                    try{
+                        if(which==0)library.settings().remove("subtitleSize");
+                        else library.settings().put("subtitleSize",new int[]{18,22,24,28,32}[which-1]);
+                        library.save();browse("Settings");
+                    }catch(Exception e){problem(e);}
+                }).show()));
         addButton(content,button("Update notices: "+(library.settings().optBoolean("updates",true)?"On":"Off"),"Toggle optional update notices",()->{try{library.settings().put("updates",!library.settings().optBoolean("updates",true));library.save();browse("Settings");}catch(Exception e){problem(e);}}));addButton(content,button("Check for updates","Check optional GitHub updates",()->checkUpdates(true)));content.addView(text("MovieBox Android TV 0.1.0 · Development build\nNative Android player and remote navigation.\nNo app telemetry. Titles and playable sources depend on the upstream service.",16));}
     private void removeSelected(){if(selected.isEmpty()){toast("Select one or more titles first.");return;}new AlertDialog.Builder(this).setTitle("Remove "+selected.size()+" selected titles?").setMessage("This removes saved entries on this device.").setPositiveButton("Remove",(dialog,which)->{try{library.removeTitles(route.equals("History")?"history":"list",selected);selected.clear();browse(route);}catch(Exception e){problem(e);}}).setNegativeButton("Cancel",null).show();}
     private void problem(Exception error){if(status!=null)status.setText(error.getMessage()==null?"That request could not finish. Try again.":error.getMessage());toast(error.getMessage()==null?"Request failed. Try again.":error.getMessage());}

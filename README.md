@@ -1,5 +1,15 @@
 # MovieBox Android TV App
 
+## Source 0.2.1
+
+Android TV 0.2.1, version code 3. This signed local package uses the existing public release certificate. Release unit tests passed. Lint found 41 warnings and no errors.
+
+The Home carousel checks up to eight recent US and Hindi Indian movies and series. It excludes unavailable and CAM offers and hides when no eligible title is confirmed. The catalog below stays available. Higher unlocked playback options can return without interrupting the current video. Plain 14px captions are the default. Existing preferences and logo choices are retained.
+
+[Version notes](docs/releases/0.2.1.md) · [Local package checksums](docs/releases/SHA256SUMS-0.2.1.txt)
+
+Device installation, upgrades and playback remain unverified for this version. The existing download links below refer to the previous public version.
+
 **A remote-first Android TV / Google TV client with the shared MovieBox TV interface and native Media3 playback.**
 
 [![Android TV checks](https://github.com/emransm877/moviebox-android-tv/actions/workflows/checks.yml/badge.svg)](https://github.com/emransm877/moviebox-android-tv/actions/workflows/checks.yml)
@@ -16,7 +26,7 @@ Tizen widget. It is not an official MovieBox release.
 *Actual API36 Android TV emulator capture of the 20-theme development interface.
 Artwork comes from the service; physical Android TV hardware remains unverified.*
 
-## Download and install
+## Previously published 0.2.0 downloads
 
 | File | Version | Use |
 | --- | --- | --- |
@@ -38,7 +48,7 @@ connection. Read the [installation and update guide](docs/INSTALLATION.md).
 
 ## Features
 
-**Version 0.2.0** brings 20 visual themes with 3D poster layouts, compact Continue
+**Version 0.2.0** introduced 20 visual themes with 3D poster layouts, compact Continue
 watching cards, a consistent sidebar and visual settings. The Samsung TV interface
 is shared while playback, keyboard, remote input and private storage stay native
 to Android. See the [release notes](docs/RELEASE_NOTES_0.2.0.md).
